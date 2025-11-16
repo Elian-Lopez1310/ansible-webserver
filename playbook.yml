@@ -1,0 +1,7 @@
+---
+- name: Desplegar servidor web con Docker y Nginx
+  hosts: web
+  become: true
+ECHO est  activado.
+  roles:
+    - webserver
