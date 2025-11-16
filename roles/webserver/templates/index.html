@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ web_page_title }}</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: #111827;
+            padding: 2rem 3rem;
+            border-radius: 1rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            text-align: center;
+        }
+        h1 {
+            margin-bottom: 0.5rem;
+        }
+        p {
+            margin-top: 0;
+            margin-bottom: 1rem;
+        }
+        .tag {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.2rem 0.8rem;
+            border-radius: 999px;
+            background: #1f2937;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h1>{{ web_page_title }}</h1>
+    <p>{{ web_page_message }}</p>
+    <div class="tag">Desplegado con Ansible + Docker + Nginx</div>
+</div>
+</body>
+</html>

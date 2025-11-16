@@ -1,0 +1,6 @@
+---
+web_page_title: "Servidor Web con Ansible y Docker"
+web_page_message: "Hola, este sitio fue desplegado automáticamente con Ansible."
+web_http_port: 80
+docker_nginx_image: "nginx:latest"
+web_root_path: "/opt/ansible-web/html"

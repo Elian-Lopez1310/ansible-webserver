@@ -1,0 +1,59 @@
+---
+- name: Actualizar cache de paquetes (Debian/Ubuntu)
+  apt:
+    update_cache: yes
+  when: ansible_os_family == "Debian"
+
+- name: Instalar dependencias para Docker (Debian/Ubuntu)
+  apt:
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+      - lsb-release
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Instalar paquete docker.io (rápido para práctica)
+  apt:
+    name: docker.io
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Habilitar e iniciar servicio Docker
+  service:
+    name: docker
+    state: started
+    enabled: yes
+  notify: restart docker
+
+- name: Crear directorio raíz del sitio
+  file:
+    path: "{{ web_root_path }}"
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Crear index.html desde plantilla
+  template:
+    src: index.html.j2
+    dest: "{{ web_root_path }}/index.html"
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Asegurar que no haya un contenedor viejo con el mismo nombre
+  command: docker rm -f ansible-nginx
+  register: remove_old_container
+  failed_when: remove_old_container.rc not in [0,1]
+  changed_when: remove_old_container.rc == 0
+
+- name: Levantar contenedor Nginx con el sitio montado
+  command: >
+    docker run -d --name ansible-nginx
+    -p {{ web_http_port }}:80
+    -v {{ web_root_path }}:/usr/share/nginx/html:ro
+    {{ docker_nginx_image }}
+  register: run_nginx
+  changed_when: "'Unable' not in run_nginx.stderr"
